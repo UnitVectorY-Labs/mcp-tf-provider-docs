@@ -27,7 +27,7 @@ The server is configured using environment variables and YAML files.
 
 ### Command-line Flags
 
-- `--http=<addr>`: Start the server in SSE/HTTP mode at the given address (e.g. `--http=:8080`). If omitted, the server runs over STDIO (default).
+- `--http=<addr>`: Start the server in Streamable HTTP mode at the given address (e.g. `--http=:8080`). If omitted, the server runs over STDIO (default).
 
 ### YAML Configuration File
 
