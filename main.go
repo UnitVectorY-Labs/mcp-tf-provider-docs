@@ -61,7 +61,7 @@ func main() {
 		os.Exit(0)
 	}
 
-	httpAddr := flag.String("http", "", "if set, serve over SSE/HTTP at this address (e.g. :8080); defaults to STDIO")
+	httpAddr := flag.String("http", "", "if set, serve over Streamable HTTP at this address (e.g. :8080); defaults to STDIO")
 	flag.Parse()
 
 	// Load config from YAML
@@ -125,10 +125,10 @@ func main() {
 	}, lookupProviderDocs)
 
 	if *httpAddr != "" {
-		handler := mcp.NewSSEHandler(func(*http.Request) *mcp.Server {
+		handler := mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server {
 			return srv
-		}, nil)
-		log.Printf("Starting SSE/HTTP server at %s", *httpAddr)
+		}, &mcp.StreamableHTTPOptions{Stateless: true})
+		log.Printf("Starting Streamable HTTP server at %s", *httpAddr)
 		if err := http.ListenAndServe(*httpAddr, handler); err != nil {
 			log.Fatalf("HTTP server failed: %v", err)
 		}
